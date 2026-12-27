@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "rooms": {
+      ".read": false,
+      ".write": false,
+      "$roomCode": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.child('hostId').val() == auth.uid)",
+        "players": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid == $uid || root.child('rooms').child($roomCode).child('hostId').val() == auth.uid)"
+          }
+        },
+        "round": {
+          "answers": {
+            "$uid": {
+              ".write": "auth != null && (auth.uid == $uid || root.child('rooms').child($roomCode).child('hostId').val() == auth.uid)"
+            }
+          },
+          "votes": {
+            "$uid": {
+              ".write": "auth != null && (auth.uid == $uid || root.child('rooms').child($roomCode).child('hostId').val() == auth.uid)"
+            }
+          }
+        }
+      }
+    },
+    "roomPrivate": {
+      ".read": false,
+      ".write": false,
+      "$roomCode": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && root.child('rooms').child($roomCode).child('hostId').val() == auth.uid"
+        }
+      }
+    },
+    "roomSecrets": {
+      ".read": false,
+      ".write": false,
+      "$roomCode": {
+        ".read": "auth != null && root.child('rooms').child($roomCode).child('hostId').val() == auth.uid",
+        ".write": "auth != null && root.child('rooms').child($roomCode).child('hostId').val() == auth.uid"
+      }
+    }
+  }
+}

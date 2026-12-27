@@ -1,0 +1,16 @@
+{
+  "name": "Uno Imposter",
+  "short_name": "Uno Imposter",
+  "start_url": "/uno_imposter/",
+  "scope": "/uno_imposter/",
+  "display": "standalone",
+  "background_color": "#090B12",
+  "theme_color": "#090B12",
+  "icons": [
+    {
+      "src": "/uno_imposter/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
